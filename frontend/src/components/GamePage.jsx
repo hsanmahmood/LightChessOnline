@@ -5,6 +5,7 @@ import ColorSelection from './ColorSelection'
 import GameInfo from './GameInfo'
 import MoveHistory from './MoveHistory'
 import GameOverModal from './GameOverModal'
+import { API_BASE_URL, WEBSOCKET_BASE_URL } from '../deploymentConfig'
 
 // Generate a unique player ID (persisted in sessionStorage)
 const getPlayerId = () => {
@@ -38,9 +39,7 @@ function GamePage() {
 
   // Get WebSocket URL
   const getWsUrl = () => {
-    const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:'
-    const host = window.location.host
-    return `${protocol}//${host}/ws/${gameId}`
+    return `${WEBSOCKET_BASE_URL}/ws/${gameId}`
   }
 
   // Connect to WebSocket
@@ -145,7 +144,7 @@ function GamePage() {
   useEffect(() => {
     const fetchGameInfo = async () => {
       try {
-        const response = await fetch(`/api/games/${gameId}`)
+        const response = await fetch(`${API_BASE_URL}/api/games/${gameId}`)
         if (!response.ok) {
           if (response.status === 404) {
             setError('Game not found')
@@ -165,7 +164,7 @@ function GamePage() {
         }
 
         // Fetch available colors
-        const colorsResponse = await fetch(`/api/games/${gameId}/available-colors`)
+        const colorsResponse = await fetch(`${API_BASE_URL}/api/games/${gameId}/available-colors`)
         if (colorsResponse.ok) {
           const colorsData = await colorsResponse.json()
           setAvailableColors(colorsData.available_colors)
@@ -198,7 +197,7 @@ function GamePage() {
   // Join game with selected color
   const handleColorSelect = async (color) => {
     try {
-      const response = await fetch(`/api/games/${gameId}/join`, {
+      const response = await fetch(`${API_BASE_URL}/api/games/${gameId}/join`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'

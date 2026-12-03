@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { API_BASE_URL } from '../deploymentConfig'
 
 function Home() {
   const [isCreating, setIsCreating] = useState(false)
@@ -12,7 +13,7 @@ function Home() {
     setError('')
 
     try {
-      const response = await fetch('/api/games', {
+      const response = await fetch(`${API_BASE_URL}/api/games`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -45,7 +46,7 @@ function Home() {
 
     // Check if game exists
     try {
-      const response = await fetch(`/api/games/${code}`)
+      const response = await fetch(`${API_BASE_URL}/api/games/${code}`)
       if (!response.ok) {
         setError('Game not found')
         return
